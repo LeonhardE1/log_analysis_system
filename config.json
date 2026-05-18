@@ -1,0 +1,9 @@
+{
+    "port": 8080,
+    "host": "0.0.0.0",
+    "thread_count": 4,
+    "log_path": "logs/test.log",
+    "static_path": "static/index.html",
+    "css_path": "static/style.css",
+    "js_path": "static/app.js"
+}

@@ -1,0 +1,64 @@
+# Visual Studio 2022 项目文件
+*.suo
+*.user
+*.sln.docstates
+
+# 编译输出和中间文件
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.map
+*.tlog
+*.lastbuildstate
+*.recipe
+*.res
+*.aps
+*.pch
+*.vspscc
+*.vssscc
+
+# 构建目录
+x64/
+x86/
+ARM/
+ARM64/
+[Dd]ebug/
+[Rr]elease/
+[Release]*/
+[Debug]*/
+Distribu.*/
+
+# CMake 相关
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+*.cmake
+
+# 日志文件
+*.log
+
+# 用户配置文件
+.vs/
+.workbuddy/
+
+# 特定的项目文件
+*.vcxproj.user
+*.vcxproj.filters
+
+# 临时文件
+*.tmp
+*.temp
+~$*
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 测试输出
+build*.log
+
+# 配置文件（如果包含敏感信息，取消注释）
+# config.json
