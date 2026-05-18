@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日志搜索</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">日志搜索</h1>
+        <p class="subtitle">分布式日志分析系统 | TF-IDF 相关性排序</p>
+
+        <div class="search-card">
+            <div class="search-row">
+                <input type="text" class="search-input" id="keywordInput"
+                    placeholder='输入搜索关键词（如 "error" 或 "level:ERROR error"）'
+                    onkeydown="if(event.key==='Enter')doSearch()">
+                <button class="search-btn" onclick="doSearch()">搜索</button>
+            </div>
+            <div class="filter-row">
+                <span class="filter-label">级别：</span>
+                <button class="filter-btn filter-all active" data-level="" onclick="setFilter('')">全部</button>
+                <button class="filter-btn filter-error" data-level="ERROR" onclick="setFilter('ERROR')">ERROR</button>
+                <button class="filter-btn filter-warn" data-level="WARN" onclick="setFilter('WARN')">WARN</button>
+                <button class="filter-btn filter-info" data-level="INFO" onclick="setFilter('INFO')">INFO</button>
+                <button class="filter-btn filter-debug" data-level="DEBUG" onclick="setFilter('DEBUG')">DEBUG</button>
+                <button class="clear-btn" id="clearBtn" style="display:none" onclick="clearFilter()">清除</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display:none">搜索中...</div>
+        <div id="errorMsg" class="error-msg" style="display:none"></div>
+
+        <div id="resultsArea">
+            <div id="resultHeader" class="result-header" style="display:none">
+                <span class="result-count" id="resultCount"></span>
+                <span class="result-keyword" id="resultKeyword"></span>
+            </div>
+            <div id="emptyState" class="empty-state" style="display:none">未找到相关结果</div>
+            <div id="logList"></div>
+            <div id="paginationArea" class="pagination" style="display:none"></div>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 class="modal-title">日志详情</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
